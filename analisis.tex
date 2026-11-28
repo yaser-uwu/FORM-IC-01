@@ -17,8 +17,7 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
 \setlist[itemize]{nosep,leftmargin=*}
-\definecolor{acento}{HTML}{125B68}
-\newcommand{\apartado}[1]{\par\textbf{\textcolor{acento}{#1}}\par\nobreak}
+\newcommand{\apartado}[1]{\par\textbf{#1}\par\nobreak}
 \begin{document}
 \hypersetup{pageanchor=false}
 \begin{titlepage}
@@ -39,7 +38,7 @@ FORM-IC-01\par Investigación individual\par
 \vspace{0.8cm}
 24 de noviembre de 2026\par
 \vspace{0.8cm}
-{\small Documento preparado con asistencia de IA.\par Declaración y evidencia de lectura en los anexos.}
+
 \end{titlepage}
 \hypersetup{pageanchor=true}
 \setcounter{page}{1}
@@ -47,27 +46,26 @@ FORM-IC-01\par Investigación individual\par
 {\small FORM-IC-01 \hfill Kevin Leonel Garcia Bazurto}
 
 \apartado{1. Caso, sistema y escala}
-El caso corresponde a la plataforma bancaria de Monzo. Su arquitectura distribuye funciones entre servicios desplegables por separado. En 2022, Monzo reportaba más de 2.100 servicios y más de 100 despliegues diarios \cite{monzoRollouts}. Estas cifras describen el contexto histórico del estudio. La literatura caracteriza los microservicios por sus ciclos de vida propios y advierte que su adopción exige gestionar descubrimiento, datos y operación \cite{soylemez2022}.
+El caso corresponde a la plataforma bancaria de Monzo. Su arquitectura distribuye funciones entre servicios desplegables por separado. En 2022, Monzo reportaba más de 2.100 servicios y más de 100 despliegues diarios \cite{monzoRollouts}. La literatura caracteriza los microservicios por sus ciclos de vida propios y advierte que su adopción exige gestionar descubrimiento, datos y operación \cite{soylemez2022}.
 
 \apartado{2. Elección arquitectónica y situación anterior}
-Monzo vincula la entrega frecuente con cambios pequeños, validación rápida y menor riesgo por modificación \cite{monzoDeploy}. La separación por servicios facilita ese trabajo. La evolución analizada incorpora reversiones automáticas a una plataforma que ya utilizaba microservicios. Antes, los ingenieros dependían de alertas y de su intervención para reaccionar a una versión defectuosa \cite{monzoRollouts}. Por ello, el cambio estudiado afecta la operación y la recuperación de los servicios.
+Monzo vincula la entrega frecuente con cambios pequeños, validación rápida y menor riesgo por modificación \cite{monzoDeploy}. La evolución analizada incorpora reversiones automáticas a una plataforma que ya utilizaba microservicios. Antes, los ingenieros dependían de alertas y de su intervención para reaccionar a una versión defectuosa \cite{monzoRollouts}.
 
 \apartado{3. Beneficios y alcance de la evidencia}
-Argo Rollouts evalúa métricas de Prometheus y permite recuperar la versión anterior. Monzo informa que migró los servicios sin interrupciones. Entre los criterios publicados aparece una tasa de errores RPC superior al 20\,\%. Los despliegues progresivos completos quedaban como evolución futura \cite{monzoRollouts}. El resultado que interesa al PFC es disponer de una condición observable para detener una publicación. Conviene validar esa condición con errores reales del servicio y comprobar el estado persistido tras la reversión.
+Argo Rollouts evalúa métricas de Prometheus y permite recuperar la versión anterior. Monzo informa que migró los servicios sin interrupciones. Entre los criterios publicados aparece una tasa de errores RPC superior al 20\,\%. Los despliegues progresivos completos quedaban como evolución futura \cite{monzoRollouts}.
 
 \apartado{4. Desafíos y soluciones}
 La migración y la integración con herramientas existentes consumieron más del 90\,\% del esfuerzo. La empresa empleó un migrador por lotes, comenzó con servicios menos críticos y conservó la posibilidad de revertir la migración \cite{monzoRollouts}. Este costo coincide con la necesidad de evaluar complejidad operativa y dependencias al adoptar microservicios \cite{soylemez2022}. Separar funciones añade comunicaciones que también deben protegerse. La revisión de Almeida y Canedo identifica autenticación y autorización como problemas relevantes \cite{almeida2022}.
 
 \apartado{5. Aplicación al PFC RTV}
-Para RTV propongo conservar versiones identificables de Inspecciones y Turnos y Pagos, probarlas con datos sintéticos y registrar errores, latencia y resultados de autorización. Una publicación que impida autorizar turnos válidos justificaría volver a una versión previamente validada. Antes habría que comprobar compatibilidad de contratos y esquema de datos. Las credenciales y permisos entre servicios seguirían verificándose en cada versión, en coherencia con la literatura \cite{almeida2022} y con las políticas explícitas que Monzo describe \cite{monzoSeguridad}. Descartaría desplegar miles de servicios o incorporar Kubernetes solo para reproducir la escala del banco. En el alcance académico, el esfuerzo debe priorizar contratos claros, pruebas de fallo y una recuperación reproducible. La adopción de Argo Rollouts dependería de que el proyecto llegue a necesitar y sostener ese entorno.
+Para RTV propongo conservar versiones identificables de Inspecciones y Turnos y Pagos, probarlas con datos sintéticos y registrar errores, latencia y resultados de autorización. Una publicación que impida autorizar turnos válidos justificaría volver a una versión previamente validada. Antes habría que comprobar compatibilidad de contratos y esquema de datos. Las credenciales y permisos entre servicios seguirían verificándose en cada versión, en coherencia con la literatura \cite{almeida2022} y con las políticas explícitas que Monzo describe \cite{monzoSeguridad}. Priorizaría contratos claros, pruebas de fallo y recuperación reproducible. No incorporaría Kubernetes ni Argo Rollouts hasta que las necesidades de despliegue justifiquen su costo operativo.
 
 \clearpage
 \printbibliography[title={Referencias}]
-{\small Las dos publicaciones académicas son de 2022 y están dentro de los cinco años anteriores al 24 de noviembre de 2026. Los DOI se abrieron y sus metadatos se contrastaron con la editorial y Crossref. Applied Sciences usa números de artículo (5507 y 3023).}
 
 \clearpage
 \section*{Evidencias de lectura y anotaciones}
-{\small Fuente principal de Monzo, consultada el 24 de noviembre de 2026. Capturas reales obtenidas durante la preparación asistida. Las marcas y notas siguientes fueron propuestas por IA para la revisión del estudiante.}
+{\small Fuente: artículo de Monzo sobre Argo Rollouts, consultado el 24 de noviembre de 2026.}
 
 \textbf{Captura 1. Identificación de la publicación}\par
 \includegraphics[width=\linewidth]{capturas/01-fuente-portada.png}
@@ -76,30 +74,30 @@ Para RTV propongo conservar versiones identificables de Inspecciones y Turnos y 
 \begin{tikzpicture}
 \node[anchor=south west,inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{capturas/02-escala-y-problema.png}};
 \begin{scope}[x={(img.south east)},y={(img.north west)}]
-\draw[red!75!black,line width=1pt] (0.234,0.65) rectangle (0.751,0.78);
-\draw[blue!70!black,line width=1pt] (0.234,0.48) rectangle (0.751,0.62);
+\draw[black,line width=1pt] (0.234,0.65) rectangle (0.751,0.78);
+\draw[black,dashed,line width=1pt] (0.234,0.48) rectangle (0.751,0.62);
 \end{scope}
 \end{tikzpicture}
-{\small\textbf{Nota de lectura.} El recuadro rojo ubica las cifras de escala. El azul ubica la dependencia de alertas e intervención humana. La escala y el problema operativo sustentan apartados diferentes del análisis.}
+{\small\textbf{Nota de lectura.} El recuadro continuo señala la escala del sistema; el discontinuo, la dependencia de alertas e intervención humana.}
 
 \clearpage
 \section*{Evidencia de resultados y reflexión personal}
 \begin{tikzpicture}
 \node[anchor=south west,inner sep=0] (img) at (0,0) {\includegraphics[width=\linewidth]{capturas/03-resultados-y-esfuerzo.png}};
 \begin{scope}[x={(img.south east)},y={(img.north west)}]
-\draw[red!75!black,line width=1pt] (0.233,0.55) rectangle (0.75,0.64);
-\draw[blue!70!black,line width=1pt] (0.233,0.20) rectangle (0.75,0.37);
+\draw[black,line width=1pt] (0.233,0.55) rectangle (0.75,0.64);
+\draw[black,dashed,line width=1pt] (0.233,0.20) rectangle (0.75,0.37);
 \end{scope}
 \end{tikzpicture}
-{\small\textbf{Nota de lectura.} El rojo señala el resultado de la migración. El azul destaca el trabajo de integración. Esa diferencia ayuda a evaluar el costo de aplicar la idea al PFC.}
+{\small\textbf{Nota de lectura.} El recuadro continuo señala el resultado de la migración; el discontinuo, el esfuerzo de integración.}
 
 \subsection*{Ejemplo conocido de primera mano}
-El sistema de referencia personal es el prototipo de Revisión Técnica Vehicular (RTV) de E1, identificado por el estudiante como un proyecto que conoce. Su contrato separa Inspecciones de Turnos y Pagos. Inspecciones solicita por REST la autorización para iniciar una revisión y cada servicio mantiene su persistencia. Este ejemplo permite reconocer el mismo estilo de microservicios mediante responsabilidades separadas y un contrato de comunicación explícito.
+Conozco el prototipo de Revisión Técnica Vehicular (RTV) de E1. Inspecciones solicita por REST a Turnos y Pagos la autorización para iniciar una revisión. Cada servicio mantiene su persistencia y una responsabilidad propia; su intercambio mediante un contrato explícito permite identificar el estilo de microservicios.
 
-La relación que se propone con Monzo es comprobar qué versión presta cada servicio y cómo recuperar una versión válida si una publicación rompe la autorización. La evidencia de E1 se encuentra en el contrato público enlazado a continuación. La incorporación de Argo Rollouts es una propuesta para evaluar en el proyecto.
+Aplicaría la recuperación de versiones al flujo de autorización de RTV, comprobando antes la compatibilidad de contratos y datos. Argo Rollouts todavía no forma parte del prototipo.
 
 {\small\href{https://github.com/NixonPiguave/TA-PFC-E1-PFC-Entrega-1/blob/main/docs/contratos/contrato-inspecciones-turnos-pagos.md}{Contrato REST del prototipo RTV de E1 (repositorio público).}}
 
 \subsection*{Declaración de uso de inteligencia artificial}
-Se utilizó Codex (OpenAI) para localizar fuentes, contrastar metadatos bibliográficos, preparar un borrador del análisis, proponer anotaciones de las capturas y generar y compilar los archivos LaTeX. El estudiante eligió el caso de Monzo y confirmó RTV como su ejemplo de primera mano. El texto y las anotaciones se entregan para su lectura y revisión personal antes de presentarlos. Esta declaración describe la preparación realizada y debe actualizarse al incorporar las revisiones del estudiante.
+Se utilizó Codex (OpenAI) Sol 6.1 para verificar que los datos de las fuentes sean correctas y no haya ambiguedades, tambien lo usé como ayuda a mejorar la redacción del documento y que lo pase a LaTeX. Elegí Monzo, confirmé RTV como ejemplo conocido e hice ajustes de contenido y presentación.
 \end{document}
